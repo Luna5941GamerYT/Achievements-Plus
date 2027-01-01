@@ -50,7 +50,8 @@ void SoundManager::play(const std::filesystem::path& path, float volume, float p
     FMOD::Sound* sound;
     FMOD::Channel* channel;
     
-    system->createSound(utils::string::pathToString(path).c_str(), FMOD_DEFAULT, nullptr, &sound);
+    auto pathStr = path.string();
+    system->createSound(pathStr.c_str(), FMOD_DEFAULT, nullptr, &sound);
     system->playSound(sound, nullptr, false, &channel);
 
     channel->setVolume(volume * fmod->m_sfxVolume);
