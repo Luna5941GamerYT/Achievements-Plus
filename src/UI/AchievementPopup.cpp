@@ -29,7 +29,7 @@ void AchievementPopup::show() {
         CCEaseBounceOut::create(CCMoveBy::create(0.3f, {0, -102})),
         CCDelayTime::create(Utils::getPopupDuration(m_achievement.rarity)),
         CallFuncExt::create([] {
-            SoundManager::play(Mod::get()->getResourcesDir() / "achievement-out.ogg", 0.45f, 1.3f);
+            SoundManager::play(std::filesystem::path((Mod::get()->getResourcesDir() / "achievement-out.ogg").c_str()), 0.45f, 1.3f);
         }),
         CCEaseSineIn::create(CCMoveBy::create(0.4f, {0, 102})),
         CCDelayTime::create(0.1f),
@@ -96,7 +96,7 @@ bool AchievementPopup::init() {
 
     m_layerColor->addChild(titleLabel, 2);
 
-    auto descriptionLabel = TextArea::create(description.c_str(), "chatFont.fnt", 1.f, 200.f, {0.f, 1.f}, 20.f, false);
+    auto descriptionLabel = TextArea::create(description.c_str(), "chatFont.fnt", 1.f, 200.f, {0.f, 1.f}, 20.f, false, 0);
     descriptionLabel->setScale(0.95f);
     descriptionLabel->setPositionX(-78);
     descriptionLabel->setAnchorPoint({0, 0.5f});
