@@ -49,10 +49,10 @@ std::string Utils::getBadgeFilename(Rarity rarity) {
 std::filesystem::path Utils::getSoundPath(Rarity rarity) {
     switch (rarity) {
         default:
-        case Rarity::Normal: return dirs::getResourcesDir() / "achievement_01.ogg";
-        case Rarity::Special: return Mod::get()->getResourcesDir() / "special.mp3";
-        case Rarity::Secret: return Mod::get()->getResourcesDir() / "secret.mp3";
-        case Rarity::Divine: return Mod::get()->getResourcesDir() / "divine.mp3";
+        case Rarity::Normal: return std::filesystem::path((dirs::getResourcesDir() / "achievement_01.ogg").view());
+        case Rarity::Special: return std::filesystem::path((Mod::get()->getResourcesDir() / "special.mp3").view());
+        case Rarity::Secret: return std::filesystem::path((Mod::get()->getResourcesDir() / "secret.mp3").view());
+        case Rarity::Divine: return std::filesystem::path((Mod::get()->getResourcesDir() / "divine.mp3").view());
     }
 }
 
